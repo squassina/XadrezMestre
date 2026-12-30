@@ -48,7 +48,7 @@ O incremento é acrescentado ao relógio do jogador após cada lance, de acordo 
 
 ### Ajuste da profundidade tática
 
-Na configuração da partida, o controle **Profundidade tática (maxQuiescenceDepth)** permite ajustar o desafio de 1 a 12. Valores menores limitam a busca tática adicional do mecanismo interno de reserva; valores maiores permitem examinar sequências de capturas e promoções mais longas, com possível aumento do tempo de cálculo. Quando Stockfish remoto está disponível, o ajuste também desloca a força solicitada ao motor (e, portanto, pode tornar o adversário mais fácil ou mais difícil). O Stockfish mantém sua própria busca quiescente interna, que não é diretamente configurável por esse parâmetro. A preferência fica salva localmente no navegador.
+Na configuração da partida, o controle **Profundidade tática (maxQuiescenceDepth)** permite ajustar o desafio de 1 a 12. Valores menores limitam a busca tática adicional do mecanismo interno de reserva; valores maiores permitem examinar sequências de capturas e promoções mais longas, com possível aumento do tempo de cálculo. Quando Stockfish remoto está disponível, o ajuste também desloca a força solicitada ao motor nos níveis Avançado e Mestre; nos níveis Iniciante e Intermediário ele não muda a força do Stockfish, porque esses níveis sorteiam entre os melhores lances. O Stockfish mantém sua própria busca quiescente interna, que não é diretamente configurável por esse parâmetro. A preferência fica salva localmente no navegador.
 
 ### Variantes calculadas pelo computador
 
@@ -159,11 +159,15 @@ O projeto utiliza React, TypeScript e Vite na interface, chess.js para regras e 
 
 - Node.js compatível com as versões declaradas em package.json
 - npm
+- Stockfish (opcional, para usar o motor nativo)
 
 ### Executar localmente
 
     npm ci
+    cp .env.example .env
     npm run dev
+
+O servidor procura o Stockfish em `STOCKFISH_PATH`. No Debian e no Ubuntu, `sudo apt install stockfish` instala em `/usr/games/stockfish`, o valor que já está no `.env.example`. Sem Stockfish, o jogo continua funcionando com o mecanismo interno. Em `GEMINI_API_KEY`, coloque sua chave ou deixe vazio para usar as explicações prontas do coach.
 
 ### Validar as alterações
 

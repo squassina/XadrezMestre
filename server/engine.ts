@@ -54,7 +54,12 @@ class UciProcess {
       this.listeners.forEach((f) => f(l));
     });
     this.proc.on('error', (e) => console.error('[engine] erro no processo:', e.message));
-    this.ready = this.init();
+    // escrever num processo que não abriu (ou morreu) não pode derrubar o servidor
+    this.proc.stdin.on('error', (e) => console.error('[engine] erro ao escrever no processo:', e.message));
+    const spawnFailed = new Promise<never>((_, reject) => this.proc.once('error', reject));
+    this.ready = Promise.race([this.init(), spawnFailed]);
+    // quem espera 'ready' recebe o erro; sem isto, um restart() que falha vira rejeição não tratada
+    this.ready.catch(() => {});
   }
 
   send(cmd: string) {
@@ -107,6 +112,7 @@ class UciProcess {
   restart() {
     this.listeners.clear();
     this.proc.removeAllListeners();
+    this.proc.on('error', () => {}); // processo descartado
     this.proc.kill('SIGKILL');
     this.start();
   }

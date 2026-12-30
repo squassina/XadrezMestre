@@ -227,6 +227,7 @@ const translations: Record<string, string> = {
   "Sempre calcule a trilogia forçada: Xeques, Capturas e Ameaças diretas antes de lances passivos.": "Always calculate the forcing trio—checks, captures, and direct threats—before passive moves.",
   "Desenvolva cavalos e bispos antes de mover a mesma peça duas vezes na abertura.": "Develop knights and bishops before moving the same piece twice in the opening.",
   "Melhor Lance": "Best Move",
+  "Excelente": "Excellent",
   "Bom": "Good",
   "Imprecisão": "Inaccuracy",
   "Erro": "Mistake",
