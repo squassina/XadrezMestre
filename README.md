@@ -68,8 +68,8 @@ O jogo oferece quatro perfis de adversário. Cada um tem um **ELO indicativo**, 
 |---|---:|---|
 | Sofia Novata — Iniciante | 800 | Comete erros simples com mais frequência e pode deixar peças sem proteção. |
 | Carlos Estrategista — Intermediário | 1350 | Resolve trocas simples, mas pode falhar em planos de longo prazo. |
-| Dra. Helena — Avançado | 1750 | Calcula melhor as táticas e pressiona estruturas de peões. |
-| GM Mikhail — Mestre | 2200 | Usa busca mais profunda e tende a escolher lances mais consistentes. |
+| Dra. Helena — Avançado | 1800 | Calcula melhor as táticas e pressiona estruturas de peões. |
+| GM Mikhail — Mestre | 2300 | Usa busca mais profunda e tende a escolher lances mais consistentes. |
 
 ### O que determina a força do bot?
 
@@ -78,11 +78,11 @@ A configuração de cada adversário combina vários parâmetros:
 - **Profundidade de busca:** quantos lances futuros o mecanismo considera durante a análise. Em geral, uma busca mais profunda pode encontrar recursos táticos melhores, mas exige mais processamento.
 - **Análise de posições futuras:** o mecanismo avalia material, posicionamento das peças e estrutura de peões, entre outros fatores.
 - **Variação na escolha de lances:** os perfis mais baixos permitem mais escolhas subótimas e têm maior chance configurada de erro. Os níveis superiores reduzem esses fatores.
-- **Livro de aberturas:** quando uma posição está cadastrada, o computador pode selecionar um lance de abertura ponderado por pesos de frequência. O uso desse livro tem um limite de meios-lances que varia por nível: 4 para Iniciante, 12 para Intermediário, 20 para Avançado e 30 para Mestre. Depois do limite, o bot passa a depender do mecanismo de cálculo para escolher o lance.
+- **Livro de aberturas:** quando uma posição está cadastrada, o computador pode selecionar um lance de abertura ponderado por pesos de frequência. O uso desse livro tem um limite de meios-lances que varia por nível: 4 para Iniciante, 10 para Intermediário, 20 para Avançado e 30 para Mestre. Depois do limite, o bot passa a depender do mecanismo de cálculo para escolher o lance.
 
 ### O ELO é uma estimativa, não uma classificação oficial
 
-Os valores 800, 1350, 1750 e 2200 são rótulos de dificuldade definidos na configuração do jogo. **Não são ratings oficiais obtidos em torneios, nem uma medição garantida da força real do mecanismo.** A força percebida também depende da posição, do tempo disponível, do uso do livro de aberturas e do comportamento de busca.
+Os valores 800, 1350, 1800 e 2300 são rótulos de dificuldade definidos na configuração do jogo. **Não são ratings oficiais obtidos em torneios, nem uma medição garantida da força real do mecanismo.** A força percebida também depende da posição, do tempo disponível, do uso do livro de aberturas e do comportamento de busca.
 
 O ELO do adversário não é o mesmo que o **rating tático do jogador** exibido nas estatísticas. O rating tático acompanha o desempenho nos exercícios; ele não deve ser interpretado como um rating FIDE ou como uma classificação competitiva oficial.
 
