@@ -3,7 +3,7 @@ import { createServer as createViteServer } from 'vite';
 import dotenv from 'dotenv';
 import { GoogleGenAI } from '@google/genai';
 import fs from 'node:fs';
-import { mountEngineRoutes } from './server/engineRoutes';
+import { mountEngineRoutes, rateLimit } from './server/engineRoutes';
 
 dotenv.config();
 
@@ -93,8 +93,11 @@ function generateFallbackExplanation(category: string, san: string, bestSan: str
   }
 }
 
+// As rotas do coach gastam cota do Gemini: um limite por IP, por minuto, somando as duas
+const coachLimit = rateLimit(Number(process.env.COACH_RATE || 10), 60_000);
+
 // Coach Move Analysis Endpoint
-app.post('/api/coach/explain', async (req, res) => {
+app.post('/api/coach/explain', coachLimit, async (req, res) => {
   try {
     const { fen, san, bestSan, blunderCategory, evalDiff, moveNumber, userMistakeHistory, language = 'pt-BR' } = req.body;
 
@@ -159,7 +162,7 @@ Return immediate, constructive feedback as strict JSON:
 });
 
 // Diagnostics endpoint to analyze user performance over multiple games
-app.post('/api/coach/diagnostics', async (req, res) => {
+app.post('/api/coach/diagnostics', coachLimit, async (req, res) => {
   try {
     const { stats, errorCounts, totalGames, language = 'pt-BR' } = req.body;
 

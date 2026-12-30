@@ -5,7 +5,7 @@ import {
   PieceSet, BoardTheme
 } from './types/chess';
 import { analyzeMove, analyzeMoveAsync, getBotMove, evaluateBoard, detectBlunderCategory, BOT_CONFIGS } from './utils/engine';
-import { botMove, analyzeMoveRemote, BOT_ENGINE, warmUp, API_BASE_URL, uciPvToSan, EngineLine } from './utils/remoteEngine';
+import { botMove, analyzeMoveRemote, BOT_ENGINE, warmUp, API_BASE_URL, remoteQualityLabel, uciPvToSan, EngineLine } from './utils/remoteEngine';
 import { canUseOpeningBook } from './utils/difficulty';
 import { soundEffects } from './utils/sound';
 import { TIME_CONTROLS, DEFAULT_TIME_CONTROL } from './data/timeControls';
@@ -463,7 +463,7 @@ export default function App() {
               evalAfter: remoteAnalysis.cpAfter,
               evalDiff: Math.round(remoteAnalysis.lossPct * 10),
               quality: remoteAnalysis.quality,
-              qualityLabel: remoteAnalysis.quality === 'best' ? 'Melhor Lance' : remoteAnalysis.quality === 'good' ? 'Bom' : remoteAnalysis.quality === 'inaccuracy' ? 'Imprecisão' : remoteAnalysis.quality === 'mistake' ? 'Erro' : 'Gafe (Capivara)',
+              qualityLabel: remoteQualityLabel(remoteAnalysis.quality),
               bestMoveSan: remoteAnalysis.bestSan || remoteAnalysis.bestMove,
               bestMoveFromTo: remoteAnalysis.bestMove && remoteAnalysis.bestMove.length >= 4 ? { from: remoteAnalysis.bestMove.slice(0, 2), to: remoteAnalysis.bestMove.slice(2, 4) } : undefined,
               isBookMove: Boolean(bookMoveObj),
@@ -541,7 +541,7 @@ export default function App() {
             evalAfter: remoteAnalysis.cpAfter,
             evalDiff: Math.round(remoteAnalysis.lossPct * 10),
             quality,
-            qualityLabel: isBook ? 'Livro Teórico' : quality === 'best' ? 'Melhor Lance' : quality === 'good' ? 'Bom' : quality === 'inaccuracy' ? 'Imprecisão' : quality === 'mistake' ? 'Erro' : 'Gafe (Capivara)',
+            qualityLabel: isBook ? 'Livro Teórico' : remoteQualityLabel(quality),
             blunderCategory: blunderCat,
             bestMoveSan: remoteAnalysis.bestSan || remoteAnalysis.bestMove,
             bestMoveFromTo: remoteAnalysis.bestMove && remoteAnalysis.bestMove.length >= 4 ? { from: remoteAnalysis.bestMove.slice(0, 2), to: remoteAnalysis.bestMove.slice(2, 4) } : undefined,
@@ -647,6 +647,7 @@ export default function App() {
         }),
       });
 
+      if (!res.ok) throw new Error(`coach/explain: HTTP ${res.status}`);
       const data = await res.json();
       if (data && data.explanation) {
         // Update move with detailed AI coach feedback

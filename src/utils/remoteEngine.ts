@@ -118,7 +118,21 @@ export async function analyzeMoveRemote(
   }
 }
 
-export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
+/** Mesmo backend do motor: as rotas /api/coach/* ficam no mesmo servidor. Vazio = mesma origem. */
+export const API_BASE_URL = API;
+
+const QUALITY_LABELS: Record<MoveAnalysis['quality'], string> = {
+  best: 'Melhor Lance',
+  brilliant: 'Excelente', // perdeu menos de 2 pontos de chance de vitória; mesmo rótulo do motor interno
+  good: 'Bom',
+  inaccuracy: 'Imprecisão',
+  mistake: 'Erro',
+  blunder: 'Gafe (Capivara)',
+};
+
+export function remoteQualityLabel(quality: MoveAnalysis['quality']): string {
+  return QUALITY_LABELS[quality];
+}
 
 /** Converte uma variante UCI em notação SAN para exibição ao jogador. */
 export function uciPvToSan(fen: string, pv: string[]): string[] {

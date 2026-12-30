@@ -3,7 +3,7 @@ import type { Express, Request, Response, NextFunction } from 'express';
 import { EnginePool } from './engine';
 
 // limitador simples por IP (janela de 10 s) — troque por express-rate-limit se preferir
-function rateLimit(max: number, windowMs = 10_000) {
+export function rateLimit(max: number, windowMs = 10_000) {
   const hits = new Map<string, { n: number; reset: number }>();
   return (req: Request, res: Response, next: NextFunction) => {
     const ip = req.ip || 'x';

@@ -61,6 +61,7 @@ export const MistakeAnalytics: React.FC<MistakeAnalyticsProps> = ({
           language,
         }),
       });
+      if (!res.ok) throw new Error(`coach/diagnostics: HTTP ${res.status}`);
       const data = await res.json();
       setAiReport(data);
     } catch (e) {
