@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { canUseOpeningBook, DIFFICULTY_PROFILES } from './difficulty';
 import { BOT_ENGINE } from './remoteEngine';
+import { BOT_PROFILES } from '../data/botLevels';
 
 const levels = ['beginner', 'intermediate', 'advanced', 'master'] as const;
 
@@ -14,20 +15,36 @@ describe('difficulty profiles', () => {
     }
   });
 
-  it('keeps gameplay requests time-based and consistent with UI levels', () => {
-    expect(BOT_ENGINE.beginner).toMatchObject({ skill: 0, movetime: 90, fallbackDepth: 2 });
-    expect(BOT_ENGINE.intermediate).toMatchObject({ elo: 1350, fallbackDepth: 3 });
-    expect(BOT_ENGINE.advanced).toMatchObject({ elo: 1750, fallbackDepth: 5 });
-    expect(BOT_ENGINE.master).toMatchObject({ elo: 2200, fallbackDepth: 7, variety: 0 });
-    for (const profile of Object.values(BOT_ENGINE)) expect(profile.depth).toBeUndefined();
+  it('takes engine strength from the single source of truth', () => {
+    for (const level of levels) {
+      expect(BOT_ENGINE[level]).toMatchObject({
+        ...BOT_PROFILES[level].engine,
+        fallbackTimeMs: DIFFICULTY_PROFILES[level].fallbackTimeMs,
+        fallbackDepth: DIFFICULTY_PROFILES[level].fallbackDepth,
+        variety: DIFFICULTY_PROFILES[level].variety,
+      });
+    }
   });
 
-  it('limits opening theory more for beginners', () => {
-    expect(canUseOpeningBook('beginner', 3)).toBe(true);
-    expect(canUseOpeningBook('beginner', 4)).toBe(false);
-    expect(canUseOpeningBook('intermediate', 9)).toBe(true);
-    expect(canUseOpeningBook('intermediate', 10)).toBe(false);
-    expect(canUseOpeningBook('master', 25)).toBe(true);
-    expect(canUseOpeningBook('master', 26)).toBe(false);
+  it('gives stronger bots more rating and thinking time', () => {
+    for (let i = 1; i < levels.length; i++) {
+      expect(BOT_PROFILES[levels[i]].elo).toBeGreaterThan(BOT_PROFILES[levels[i - 1]].elo);
+      expect(BOT_ENGINE[levels[i]].movetime).toBeGreaterThan(BOT_ENGINE[levels[i - 1]].movetime);
+    }
+  });
+
+  it('limits search depth only for the two weakest bots', () => {
+    expect(BOT_ENGINE.beginner.depth).toBe(1);
+    expect(BOT_ENGINE.intermediate.depth).toBe(2);
+    expect(BOT_ENGINE.advanced.depth).toBeUndefined();
+    expect(BOT_ENGINE.master.depth).toBeUndefined();
+  });
+
+  it('stops using opening theory after the limit of each level', () => {
+    const limits = { beginner: 4, intermediate: 10, advanced: 20, master: 30 };
+    for (const level of levels) {
+      expect(canUseOpeningBook(level, limits[level] - 1)).toBe(true);
+      expect(canUseOpeningBook(level, limits[level])).toBe(false);
+    }
   });
 });
