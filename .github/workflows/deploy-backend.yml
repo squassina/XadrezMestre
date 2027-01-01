@@ -61,7 +61,7 @@ jobs:
             --concurrency=8
             --min-instances=0 --max-instances=2
           env_vars: |
-            ALLOWED_ORIGIN=https://squassina.github.io
+            ALLOWED_ORIGIN=https://ricardo.squassina.ia.br
             ENGINE_POOL=2
           # opcional, coach com Gemini:
           # secrets: GEMINI_API_KEY=gemini-api-key:latest

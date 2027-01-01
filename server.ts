@@ -14,7 +14,7 @@ const PORT = process.env.PORT ? parseInt(process.env.PORT, 10) : 3000;
 app.set('trust proxy', 1);
 app.use(express.json({ limit: '20kb' }));
 
-// CORS: o front fica no GitHub Pages (outro domínio). Ex.: ALLOWED_ORIGIN=https://squassina.github.io
+// CORS: o front fica no GitHub Pages (outro domínio). Ex.: ALLOWED_ORIGIN=https://ricardo.squassina.ia.br
 const allowedOrigins = (process.env.ALLOWED_ORIGIN || '').split(',').map((s) => s.trim()).filter(Boolean);
 app.use((req, res, next) => {
   const origin = req.headers.origin;
